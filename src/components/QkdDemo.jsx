@@ -5,44 +5,35 @@ const PHOTONS = [0, 1, 2, 3, 4];
 
 export default function QkdDemo() {
   const [interceptPct, setInterceptPct] = useState(20);
-
-  // In BB84 intercept-resend, each intercepted photon introduces ~25% error rate.
   const qber = +(interceptPct * 0.25).toFixed(1);
   const aboveThreshold = qber > 11;
-  const thresholdPos = (11 / 25) * 100; // 44% across a 0-25% gauge
+  const thresholdPos = (11 / 25) * 100;
   const gaugePos = Math.min((qber / 25) * 100, 100);
 
   return (
-    <div
-      className="mt-5 rounded-2xl border border-white/85 bg-white/55 p-4 sm:p-5"
-      onClick={(e) => e.stopPropagation()}
-    >
+    <div className="mt-5 rounded-xl border border-white/10 bg-navy/85 p-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-semibold uppercase tracking-[0.14em] text-roseaccent">
-          BB84 Eavesdropping Demo
+        <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-blueAccent">
+          BB84 Photon Simulation
         </span>
-        <span className="rounded-full border border-roseaccent/20 bg-softpink/45 px-2.5 py-0.5 text-[11px] font-medium text-plum">
+        <span className="rounded-full border border-white/10 bg-navyLight px-2.5 py-0.5 font-mono text-[10px] text-textMuted">
           Simplified illustration
         </span>
       </div>
 
-      {/* Photon channel */}
-      <div className="relative flex items-center justify-between overflow-hidden rounded-xl border border-white/80 bg-blush/70 px-3 py-5 sm:px-5">
-        <div className="z-10 flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-full border border-white bg-white/85 text-[11px] font-semibold text-plum shadow-sm sm:h-12 sm:w-12">
+      {/* Alice -> Eve -> Bob */}
+      <div className="relative flex items-center justify-between overflow-hidden rounded-lg border border-white/10 bg-navyLight/60 px-3 py-4">
+        <div className="z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-blueAccent/40 bg-navy text-[10px] font-mono font-semibold text-blueAccent">
           Alice
         </div>
 
-        {/* Dashed fiber line + animated pink photons */}
         <div className="relative mx-2 flex-1">
-          <div className="h-[2px] w-full border-t-2 border-dashed border-roseaccent/30" />
-
-          {/* Eavesdropper node in the middle */}
+          <div className="h-[1px] w-full border-t border-dashed border-blueAccent/35" />
           <div
-            aria-hidden="true"
-            className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border px-2 py-0.5 text-[10px] font-semibold transition-opacity duration-200 ${
+            className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border px-2 py-0.5 font-mono text-[10px] transition-opacity ${
               interceptPct > 0
-                ? 'border-roseaccent/40 bg-white/90 text-roseaccent opacity-100'
-                : 'border-white/70 bg-white/60 text-plum/50 opacity-50'
+                ? 'border-purpleAccent/50 bg-navy text-purpleAccent opacity-100'
+                : 'border-white/10 bg-navy text-textMuted opacity-50'
             }`}
           >
             Eve {interceptPct}%
@@ -54,22 +45,22 @@ export default function QkdDemo() {
               <motion.span
                 key={idx}
                 aria-hidden="true"
-                className="absolute top-1/2 h-3 w-3 -translate-y-1/2 rounded-full"
+                className="absolute top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full"
                 style={{
-                  background: disturbed ? '#D6336C' : '#F472B6',
+                  background: disturbed ? '#8B5CF6' : '#38BDF8',
                   boxShadow: disturbed
-                    ? '0 0 10px rgba(214, 51, 108, 0.75)'
-                    : '0 0 8px rgba(248, 187, 208, 0.95)',
+                    ? '0 0 10px rgba(139, 92, 246, 0.9)'
+                    : '0 0 8px rgba(56, 189, 248, 0.9)',
                 }}
                 initial={{ left: '0%', opacity: 0 }}
                 animate={{
                   left: ['0%', '48%', '100%'],
-                  y: disturbed ? [0, -7, 3] : [0, 0, 0],
+                  y: disturbed ? [0, -6, 3] : [0, 0, 0],
                   opacity: [0, 1, 0],
                 }}
                 transition={{
-                  duration: 2.8,
-                  delay: idx * 0.52,
+                  duration: 2.6,
+                  delay: idx * 0.5,
                   repeat: Infinity,
                   ease: 'linear',
                 }}
@@ -78,16 +69,16 @@ export default function QkdDemo() {
           })}
         </div>
 
-        <div className="z-10 flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-full border border-white bg-white/85 text-[11px] font-semibold text-plum shadow-sm sm:h-12 sm:w-12">
+        <div className="z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-purpleAccent/40 bg-navy text-[10px] font-mono font-semibold text-purpleAccent">
           Bob
         </div>
       </div>
 
-      {/* Controls */}
-      <div className="mt-4">
-        <div className="mb-1.5 flex items-center justify-between text-xs font-medium text-plum/85">
-          <label htmlFor="eve-slider">Photons intercepted by Eve</label>
-          <span className="font-semibold text-plum">{interceptPct}%</span>
+      {/* Slider */}
+      <div className="mt-3.5">
+        <div className="mb-1 flex items-center justify-between font-mono text-[11px] text-textMuted">
+          <label htmlFor="eve-slider">Eavesdropper interception</label>
+          <span className="text-textWhite">{interceptPct}%</span>
         </div>
         <input
           id="eve-slider"
@@ -97,54 +88,45 @@ export default function QkdDemo() {
           step={5}
           value={interceptPct}
           onChange={(e) => setInterceptPct(Number(e.target.value))}
-          className="qkd-slider focus-ring"
+          className="focus-ring h-1.5 w-full cursor-pointer appearance-none rounded-full bg-white/15 accent-purpleAccent"
         />
       </div>
 
-      {/* QBER bar with 11% threshold line */}
-      <div className="mt-4">
-        <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span className="font-medium text-plum/85">
-            Estimated Error Rate (QBER):{' '}
-            <strong className="text-plum">{qber.toFixed(1)}%</strong>
+      {/* QBER gauge */}
+      <div className="mt-3.5">
+        <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+          <span className="text-textMuted">
+            QBER: <strong className="text-textWhite">{qber.toFixed(1)}%</strong>
           </span>
-          <span
-            className={`font-semibold ${
-              aboveThreshold ? 'text-roseaccent' : 'text-plum/75'
-            }`}
-          >
+          <span className={aboveThreshold ? 'text-purpleAccent' : 'text-blueAccent'}>
             {aboveThreshold
-              ? 'Above 11% threshold — alarm triggered'
+              ? 'Above 11% threshold — alarm'
               : interceptPct > 0
-                ? 'Below 11% threshold — subtle attack'
-                : 'No eavesdropping detected'}
+                ? 'Below 11% — subtle attack'
+                : 'Channel secure'}
           </span>
         </div>
-
-        <div className="relative h-3 w-full overflow-visible rounded-full bg-white/85">
+        <div className="relative h-2 w-full rounded-full bg-white/10">
           <div
             className="h-full rounded-full transition-all duration-150"
             style={{
               width: `${gaugePos}%`,
-              background: aboveThreshold
-                ? 'linear-gradient(90deg, #F472B6 0%, #D6336C 100%)'
-                : 'linear-gradient(90deg, #F8BBD0 0%, #EC4899 100%)',
+              background: 'linear-gradient(90deg, #38BDF8 0%, #8B5CF6 100%)',
             }}
           />
-          {/* 11% threshold marker */}
           <div
-            className="absolute -top-1 bottom-[-4px] w-[2px] bg-plum"
-            style={{ left: `${thresholdPos}%` }}
             aria-hidden="true"
+            className="absolute -top-1 bottom-[-4px] w-[2px] bg-textWhite"
+            style={{ left: `${thresholdPos}%` }}
           />
         </div>
-        <div className="relative mt-1 h-4 text-[10px] font-medium text-plum/70">
+        <div className="relative mt-1 h-3.5 font-mono text-[10px] text-textMuted">
           <span className="absolute left-0">0%</span>
           <span
-            className="absolute -translate-x-1/2 font-semibold text-plum"
+            className="absolute -translate-x-1/2 text-textWhite"
             style={{ left: `${thresholdPos}%` }}
           >
-            11% threshold
+            11%
           </span>
           <span className="absolute right-0">25%</span>
         </div>

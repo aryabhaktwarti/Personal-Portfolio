@@ -1,14 +1,17 @@
 import { useEffect, useState } from 'react';
-import BackgroundBlobs from './components/BackgroundBlobs';
+import LoadingScreen from './components/LoadingScreen';
+import QuantumBackground from './components/QuantumBackground';
 import CursorGlow from './components/CursorGlow';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
+import QmlIdsShowcase from './components/QmlIdsShowcase';
 import Projects from './components/Projects';
 import Internship from './components/Internship';
 import Certifications from './components/Certifications';
 import Contact from './components/Contact';
+import BackToTop from './components/BackToTop';
 import { navLinks } from './data';
 
 export default function App() {
@@ -35,8 +38,9 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen">
-      <BackgroundBlobs />
+    <div className="relative min-h-screen bg-navy text-textWhite">
+      <LoadingScreen />
+      <QuantumBackground />
       <CursorGlow />
       <Navbar activeSection={activeSection} />
 
@@ -44,12 +48,14 @@ export default function App() {
         <Hero />
         <About />
         <Skills />
+        <QmlIdsShowcase />
         <Projects />
         <Internship />
         <Certifications />
       </main>
 
       <Contact />
+      <BackToTop />
     </div>
   );
 }

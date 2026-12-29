@@ -4,19 +4,22 @@ export default {
   theme: {
     extend: {
       colors: {
-        blush: '#FFF0F5',
-        softpink: '#F8BBD0',
-        roseaccent: '#D6336C',
-        lavender: '#E5D4F5',
-        plum: '#3D1F35',
+        navy: '#080B14',
+        navyLight: '#101525',
+        purpleAccent: '#8B5CF6',
+        blueAccent: '#38BDF8',
+        textWhite: '#F8FAFC',
+        textMuted: '#94A3B8',
       },
       fontFamily: {
-        display: ['"Fraunces"', 'Georgia', 'serif'],
-        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+        display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
       },
       boxShadow: {
-        glass: '0 10px 36px -10px rgba(214, 51, 108, 0.14), 0 2px 10px rgba(61, 31, 53, 0.05)',
-        glassHover: '0 18px 42px -12px rgba(214, 51, 108, 0.24), 0 4px 16px rgba(61, 31, 53, 0.07)',
+        glowPurple: '0 0 40px -10px rgba(139, 92, 246, 0.35)',
+        glowBlue: '0 0 40px -10px rgba(56, 189, 248, 0.35)',
+        card: '0 20px 50px -20px rgba(0, 0, 0, 0.65)',
       },
     },
   },

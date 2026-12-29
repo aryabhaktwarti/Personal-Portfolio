@@ -1,48 +1,92 @@
-import { skillGroups } from '../data';
+import { motion } from 'framer-motion';
+import {
+  Atom,
+  BrainCircuit,
+  Code2,
+  Cpu,
+  Globe,
+  Wrench,
+} from 'lucide-react';
+import { skillCategories } from '../data';
+
+const ICONS = {
+  programming: Code2,
+  web: Globe,
+  core: Cpu,
+  ml: BrainCircuit,
+  quantum: Atom,
+  tools: Wrench,
+};
 
 export default function Skills() {
   return (
     <section
       id="skills"
-      className="mx-auto max-w-5xl scroll-mt-24 px-4 py-12 sm:px-6 md:py-16"
+      className="relative scroll-mt-24 bg-navyLight/35 px-5 py-20 sm:px-8 lg:py-24"
     >
-      <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-roseaccent">
-            Skills
-          </p>
-          <h2 className="mt-1 font-display text-3xl font-semibold tracking-tight text-plum">
-            Technical toolkit &amp; core foundations
-          </h2>
-        </div>
-        <p className="text-sm text-plum/70">
-          Grouped by area, reflecting resume proficiency labels.
-        </p>
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {skillGroups.map((group, idx) => (
-          <div
-            key={group.category}
-            className={`glass-panel rounded-3xl p-6 ${
-              idx === 2 ? 'lg:col-span-1' : ''
-            } ${idx === 4 ? 'sm:col-span-2 lg:col-span-2' : ''}`}
-          >
-            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-roseaccent">
-              {group.category}
-            </h3>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {group.items.map((skill) => (
-                <li
-                  key={skill}
-                  className="rounded-full border border-white/85 bg-white/65 px-3.5 py-1.5 text-sm font-medium text-plum"
-                >
-                  {skill}
-                </li>
-              ))}
-            </ul>
+      <div className="mx-auto max-w-7xl">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.55 }}
+          className="mb-12 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"
+        >
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.26em] text-purpleAccent">
+              02 // Technical Stack
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-textWhite sm:text-4xl">
+              Skills &amp; Technologies
+            </h2>
           </div>
-        ))}
+          <p className="max-w-sm text-sm text-textMuted">
+            Core foundations across software development, machine learning, and quantum computing.
+          </p>
+        </motion.div>
+
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {skillCategories.map((cat, idx) => {
+            const Icon = ICONS[cat.id] || Code2;
+            const isBlue = cat.accent === 'blue';
+            return (
+              <motion.div
+                key={cat.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: idx * 0.06 }}
+                className="gradient-border group rounded-2xl bg-navyLight/90 p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-card"
+              >
+                <div className="flex items-center gap-3.5">
+                  <span
+                    className={`inline-flex h-11 w-11 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-105 ${
+                      isBlue
+                        ? 'bg-blueAccent/15 text-blueAccent'
+                        : 'bg-purpleAccent/15 text-purpleAccent'
+                    }`}
+                  >
+                    <Icon size={21} />
+                  </span>
+                  <h3 className="font-display text-lg font-semibold text-textWhite">
+                    {cat.title}
+                  </h3>
+                </div>
+
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {cat.skills.map((skill) => (
+                    <li
+                      key={skill}
+                      className="rounded-lg border border-white/10 bg-navy/80 px-3 py-1.5 font-mono text-xs font-medium text-textWhite/90 transition-colors group-hover:border-white/20"
+                    >
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

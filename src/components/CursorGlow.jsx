@@ -20,18 +20,15 @@ export default function CursorGlow() {
   if (!enabled) return null;
 
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-[5] overflow-hidden"
-    >
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-[5]">
       <div
-        className="h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-45 transition-transform duration-150 ease-out"
+        className="h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full transition-transform duration-150 ease-out"
         style={{
           position: 'fixed',
           left: pos.x,
           top: pos.y,
           background:
-            'radial-gradient(circle, rgba(214,51,108,0.18) 0%, rgba(248,187,208,0.14) 38%, rgba(255,240,245,0) 72%)',
+            'radial-gradient(circle, rgba(56,189,248,0.12) 0%, rgba(139,92,246,0.08) 40%, rgba(8,11,20,0) 72%)',
         }}
       />
     </div>

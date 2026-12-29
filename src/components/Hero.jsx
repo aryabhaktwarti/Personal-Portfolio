@@ -1,106 +1,164 @@
-import { motion } from 'framer-motion';
-import { ArrowDownRight, Download, User } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowDown, ArrowUpRight, Github, Linkedin } from 'lucide-react';
 import { profile } from '../data';
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 18 },
-  visible: (delay = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] },
-  }),
-};
+import QuantumSphere from './QuantumSphere';
 
 export default function Hero() {
+  const [roleIndex, setRoleIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % profile.rotatingRoles.length);
+    }, 2800);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <section
       id="home"
-      className="mx-auto max-w-5xl scroll-mt-24 px-4 pb-16 pt-12 sm:px-6 md:pb-24 md:pt-20"
+      className="relative flex min-h-[calc(100vh-76px)] items-center px-5 pb-16 pt-8 sm:px-8 lg:py-12"
     >
-      <div className="glass-panel rounded-[2rem] p-6 sm:p-10 md:p-12">
-        <div className="grid items-center gap-10 md:grid-cols-[1.35fr_0.65fr]">
-          <div>
-            <motion.p
-              initial="hidden"
-              animate="visible"
-              custom={0}
-              variants={fadeUp}
-              className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/60 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-roseaccent"
-            >
-              {profile.shortRole}
-            </motion.p>
-
-            <motion.h1
-              initial="hidden"
-              animate="visible"
-              custom={0.08}
-              variants={fadeUp}
-              className="font-display text-4xl font-semibold leading-[1.08] tracking-tight text-plum sm:text-5xl md:text-[3.6rem]"
-            >
-              {profile.name}
-            </motion.h1>
-
-            <motion.p
-              initial="hidden"
-              animate="visible"
-              custom={0.16}
-              variants={fadeUp}
-              className="mt-5 max-w-xl text-base leading-relaxed text-plum/85 sm:text-lg"
-            >
-              {profile.objective}
-            </motion.p>
-
-            <motion.div
-              initial="hidden"
-              animate="visible"
-              custom={0.24}
-              variants={fadeUp}
-              className="mt-8 flex flex-wrap items-center gap-3.5"
-            >
-              <a
-                href="#projects"
-                className="focus-ring glass-interactive inline-flex items-center gap-2 rounded-full bg-roseaccent px-6 py-3 text-sm font-semibold text-white shadow-md shadow-roseaccent/25 hover:bg-roseaccent/90"
-              >
-                View projects
-                <ArrowDownRight size={16} />
-              </a>
-
-              <a
-                href={profile.resumeUrl}
-                download={profile.resumeFileName}
-                className="focus-ring glass-interactive inline-flex items-center gap-2 rounded-full border border-white/90 bg-white/65 px-6 py-3 text-sm font-semibold text-plum hover:bg-white/85"
-              >
-                <Download size={16} className="text-roseaccent" />
-                Download resume
-              </a>
-            </motion.div>
-          </div>
-
-          {/* Round photo placeholder */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.65, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-            className="flex justify-center md:justify-end"
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8">
+        {/* Left column */}
+        <div>
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="font-mono text-xs font-medium uppercase tracking-[0.28em] text-blueAccent sm:text-sm"
           >
-            <div className="relative flex h-48 w-48 items-center justify-center rounded-full border-2 border-white/85 bg-gradient-to-br from-softpink/80 via-white/60 to-lavender/80 shadow-glass sm:h-56 sm:w-56">
-              <div
-                aria-hidden="true"
-                className="absolute inset-2 rounded-full border border-dashed border-roseaccent/35"
-              />
-              <div className="flex flex-col items-center gap-2 text-center">
-                <User size={38} strokeWidth={1.5} className="text-roseaccent/80" />
-                <span className="font-display text-xl font-semibold text-plum">
-                  {profile.initials}
-                </span>
-                <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-plum/65">
-                  Photo placeholder
-                </span>
-              </div>
+            HELLO, I&apos;M
+          </motion.p>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.08 }}
+            className="mt-3 font-display text-4xl font-bold leading-[1.04] tracking-tight text-textWhite sm:text-6xl xl:text-[4.6rem]"
+          >
+            <span className="gradient-text">{profile.displayName}</span>
+          </motion.h1>
+
+          <motion.h2
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.16 }}
+            className="mt-4 font-display text-xl font-medium leading-snug text-textWhite/90 sm:text-2xl md:text-3xl"
+          >
+            {profile.tagline}
+          </motion.h2>
+
+          {/* Animated cycling role */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.24 }}
+            className="mt-4 flex h-9 items-center gap-2.5"
+          >
+            <span className="h-2 w-2 rounded-full bg-purpleAccent shadow-glowPurple" />
+            <div className="relative h-7 overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={profile.rotatingRoles[roleIndex]}
+                  initial={{ y: 20, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: -20, opacity: 0 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="block font-mono text-sm font-medium text-blueAccent sm:text-base"
+                >
+                  {profile.rotatingRoles[roleIndex]}
+                </motion.span>
+              </AnimatePresence>
             </div>
           </motion.div>
+
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="mt-5 max-w-xl text-sm leading-relaxed text-textMuted sm:text-base"
+          >
+            {profile.intro}
+          </motion.p>
+
+          {/* CTA Buttons */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.38 }}
+            className="mt-8 flex flex-wrap items-center gap-4"
+          >
+            <a
+              href="#qml-ids"
+              className="focus-ring inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-purpleAccent to-blueAccent px-7 py-3.5 text-sm font-semibold text-navy shadow-glowPurple transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-glowBlue"
+            >
+              Explore My Projects
+              <ArrowUpRight size={17} />
+            </a>
+
+            <a
+              href="#contact"
+              className="focus-ring inline-flex items-center gap-2 rounded-full border border-white/15 bg-navyLight/70 px-7 py-3.5 text-sm font-semibold text-textWhite transition-all duration-200 hover:-translate-y-0.5 hover:border-blueAccent/60 hover:text-blueAccent"
+            >
+              Let&apos;s Connect
+            </a>
+          </motion.div>
+
+          {/* Social Icons */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.46 }}
+            className="mt-8 flex items-center gap-3"
+          >
+            <a
+              href={profile.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile"
+              className="focus-ring inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-navyLight/70 text-textMuted transition-colors hover:border-purpleAccent/60 hover:text-textWhite"
+            >
+              <Github size={18} />
+            </a>
+            <a
+              href={profile.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile"
+              className="focus-ring inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-navyLight/70 text-textMuted transition-colors hover:border-blueAccent/60 hover:text-blueAccent"
+            >
+              <Linkedin size={18} />
+            </a>
+          </motion.div>
         </div>
+
+        {/* Right column: Quantum Sphere */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.92 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <QuantumSphere />
+        </motion.div>
       </div>
+
+      {/* Scroll indicator */}
+      <a
+        href="#about"
+        aria-label="Scroll to About section"
+        className="focus-ring absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-textMuted/70 transition-colors hover:text-blueAccent md:flex"
+      >
+        <span className="font-mono text-[10px] uppercase tracking-[0.24em]">
+          Scroll
+        </span>
+        <motion.span
+          animate={{ y: [0, 5, 0] }}
+          transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          <ArrowDown size={15} />
+        </motion.span>
+      </a>
     </section>
   );
 }

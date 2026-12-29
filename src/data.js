@@ -1,135 +1,178 @@
 export const profile = {
   name: 'Arya Bhaktwarti',
-  shortRole: 'B.Tech IT Student · Aspiring Software Engineer',
-  headline:
-    'Building thoughtful software across Java, Python, machine learning, and quantum computing.',
-  objective:
-    'Aspiring software engineer with a B.Tech in Information Technology, skilled in Java, SQL, DSA and Python-based ML. Seeking an entry-level role to contribute to impactful projects, continuously upskill, and deliver quality solutions.',
+  displayName: 'ARYA BHAKTWARTI',
+  tagline: 'Building Intelligent Solutions Through Code & Innovation.',
+  rotatingRoles: [
+    'Software Engineer',
+    'Machine Learning Enthusiast',
+    'Quantum Computing Explorer',
+  ],
+  intro:
+    'Aspiring software engineer with a B.Tech in Information Technology, focused on Java, SQL, DSA, Python-based machine learning, and quantum computing applications.',
+  highlightQuote:
+    'Exploring the intersection of software engineering, machine learning and quantum technologies.',
   email: 'bhaktwartiarya@gmail.com',
+  phone: '+91 9075749081',
+  phoneHref: 'tel:+919075749081',
   linkedinLabel: 'linkedin.com/in/arya',
   linkedinUrl: 'https://linkedin.com/in/arya',
+  githubLabel: 'github.com/aryabhaktwarti',
+  githubUrl: 'https://github.com/aryabhaktwarti',
   resumeUrl: `${import.meta.env.BASE_URL}Arya_Bhaktwarti_Resume.txt`,
   resumeFileName: 'Arya_Bhaktwarti_Resume.txt',
-  initials: 'AB',
 };
 
 export const education = {
+  degree: 'B.Tech – Information Technology',
   institution: 'G H Raisoni College of Engineering, Nagpur',
-  degree: 'B.Tech, Information Technology',
-  expected: 'Expected 2027',
+  graduation: 'Expected Graduation: 2027',
   cgpa: '7.78 / 10',
 };
 
-export const skillGroups = [
+export const skillCategories = [
   {
-    category: 'Programming',
-    items: ['Java', 'Python (basic)', 'SQL'],
+    id: 'programming',
+    title: 'Programming',
+    skills: ['Java', 'Python', 'SQL'],
+    accent: 'blue',
   },
   {
-    category: 'Web',
-    items: ['HTML5', 'CSS3'],
+    id: 'web',
+    title: 'Web Development',
+    skills: ['HTML5', 'CSS3'],
+    accent: 'purple',
   },
   {
-    category: 'Core Concepts',
-    items: ['OOPS', 'DBMS', 'OS', 'Computer Networks'],
+    id: 'core',
+    title: 'Core Computer Science',
+    skills: ['OOPS', 'DBMS', 'Operating Systems', 'Computer Networks'],
+    accent: 'blue',
   },
   {
-    category: 'Tools',
-    items: ['Streamlit', 'VS Code', 'MySQL (basic)'],
+    id: 'ml',
+    title: 'Machine Learning',
+    skills: ['Scikit-learn', 'SVM', 'PCA'],
+    accent: 'purple',
   },
   {
-    category: 'Soft Skills',
-    items: ['Communication', 'Leadership', 'Problem-Solving', 'Adaptability'],
+    id: 'quantum',
+    title: 'Quantum Computing',
+    skills: ['Qiskit', 'Quantum SVM'],
+    accent: 'blue',
+  },
+  {
+    id: 'tools',
+    title: 'Tools',
+    skills: ['Streamlit', 'VS Code', 'MySQL'],
+    accent: 'purple',
   },
 ];
 
-export const projects = [
-  {
-    id: 'qml-ids',
-    title: 'Quantum Machine Learning Based Intrusion Detection System (QML-IDS)',
-    shortTitle: 'QML-IDS',
-    meta: 'B.Tech Major Project · 2026',
-    status: null,
-    featured: true,
-    tech: ['Python', 'Qiskit', 'scikit-learn', 'Streamlit', 'CICIDS2017 dataset'],
-    summary:
-      'End-to-end intrusion detection pipeline comparing a classical SVM with a 4-qubit Qiskit Quantum SVM, paired with an interactive Streamlit dashboard.',
+export const qmlIds = {
+  name: 'Quantum Machine Learning Based Intrusion Detection System (QML-IDS)',
+  shortName: 'QML-IDS',
+  category: 'B.Tech Major Project · 2026',
+  description:
+    'An end-to-end intrusion detection system combining classical and quantum machine learning approaches to identify malicious network activities.',
+  techStack: ['Python', 'Qiskit', 'Scikit-learn', 'Streamlit', 'CICIDS2017'],
+  pipelineSteps: [
+    'Data Cleaning & Label Conversion',
+    'StandardScaler & PCA',
+    'Classical SVM & 4-Qubit QSVM',
+    'Interactive Streamlit Dashboard',
+  ],
+  liveDetection: {
+    label: '5,000-Record Live Detection Experiment',
+    model: 'Classical SVM',
     metrics: [
-      { label: 'Classical SVM (live, 5,000 records)', value: '95.56%' },
-      { label: 'Attack Precision', value: '98.98%' },
-      { label: 'Attack Recall', value: '86.70%' },
-      { label: 'Quantum Kernel Time', value: '860.6 s' },
-    ],
-    highlights: [
-      'Built an end-to-end pipeline: data cleaning, label conversion, StandardScaler and PCA feeding a classical SVM and a Qiskit Quantum SVM (4 qubits).',
-      'Compared both models: classical SVM 90% vs QSVM 72% accuracy on a balanced 100-record test; identified quantum kernel computation (860.6 s) as the main bottleneck.',
-      'Live detection with the classical SVM on 5,000 records: 95.56% accuracy, 98.98% attack precision, 86.70% attack recall.',
-      'Developed an interactive Streamlit dashboard showing predictions, accuracy and processing time of both models.',
+      { label: 'Live Detection Accuracy', value: '95.56%', numeric: 95.56 },
+      { label: 'Attack Precision', value: '98.98%', numeric: 98.98 },
+      { label: 'Attack Recall', value: '86.70%', numeric: 86.7 },
     ],
   },
+  balancedBenchmark: {
+    label: '100-Record Balanced Test Benchmark',
+    bottleneck: 'Quantum kernel computation: 860.6 s',
+    models: [
+      { name: 'Classical SVM', accuracy: 90, color: '#38BDF8', note: 'Baseline classical model' },
+      { name: 'Quantum SVM (4 qubits)', accuracy: 72, color: '#8B5CF6', note: 'Qiskit quantum kernel' },
+    ],
+  },
+  highlights: [
+    'Built an end-to-end pipeline: data cleaning, label conversion, StandardScaler and PCA feeding a classical SVM and a Qiskit Quantum SVM (4 qubits).',
+    'Compared both models on a balanced 100-record test (Classical SVM 90% vs QSVM 72% accuracy) and identified quantum kernel computation (860.6 s) as the main bottleneck.',
+    'Evaluated live detection with the classical SVM on 5,000 records: 95.56% accuracy, 98.98% attack precision, and 86.70% attack recall.',
+    'Developed an interactive Streamlit dashboard displaying predictions, accuracy, and processing time of both models.',
+  ],
+};
+
+export const secondaryProjects = [
   {
     id: 'qkd-guard',
-    title: 'QKD-Guard: ML Detection of Eavesdropping on BB84 QKD Links',
-    shortTitle: 'QKD-Guard',
-    meta: 'Personal project (extends QML-IDS) · 2026',
-    status: 'In progress',
-    featured: false,
-    hasDemo: true,
-    tech: ['Python', 'Qiskit', 'scikit-learn'],
-    summary:
-      'BB84 quantum key distribution simulator with partial eavesdropping and ML-based detection that catches subtle attacks missed by a standard QBER > 11% threshold.',
+    title: 'QKD-Guard',
+    subtitle: 'ML Detection of Eavesdropping on BB84 QKD Links',
+    category: 'Personal Project · Extends QML-IDS · 2026',
+    status: 'In Progress',
+    description:
+      'A BB84 quantum key distribution simulator with partial eavesdropping detection powered by classical and quantum-kernel SVMs.',
+    achievement: '94% detection of small eavesdropping attacks (15–30% photons) vs 20% for QBER > 11%',
+    tech: ['Python', 'Qiskit', 'Scikit-learn'],
     highlights: [
-      'Personal project (extends QML-IDS), 2026.',
-      'Built a BB84 simulator with partial eavesdropping and generated a 4,000-session simulated dataset; an SVM caught 94% of small attacks (15–30% of photons) that a QBER > 11% threshold caught only 20% of.',
-      'Benchmarked a 6-qubit quantum-kernel SVM against a classical SVM (95.3% vs 96.0% accuracy) and used cross-validation to select the kernel scale.',
+      'Developed a BB84 quantum key distribution simulator with partial eavesdropping.',
+      'Generated a 4,000-session simulated dataset.',
+      'SVM detected 94% of small eavesdropping attacks (15–30% of photons) that a QBER > 11% threshold caught only 20% of.',
+      'Benchmarked a 6-qubit quantum-kernel SVM against a classical SVM (95.3% vs 96.0% accuracy) using cross-validation.',
     ],
   },
   {
     id: 'skill-archive',
-    title: 'Skill Archive: Skill Decay and Knowledge Retention Tracker',
-    shortTitle: 'Skill Archive',
-    meta: 'Research Paper · GHRCE',
-    status: 'In progress',
-    featured: false,
-    hasDemo: false,
-    tech: ['IEEE Style', 'Research Paper'],
-    summary:
-      'Ongoing research paper focused on tracking skill decay and knowledge retention, formatted in IEEE style.',
+    title: 'Skill Archive',
+    subtitle: 'Skill Decay and Knowledge Retention Tracker',
+    category: 'Research Project · GHRCE',
+    status: 'In Progress',
+    description:
+      'Research project focused on understanding skill decay and tracking long-term knowledge retention, formatted as an IEEE-style paper.',
+    achievement: 'IEEE-formatted research paper currently in progress',
+    tech: ['Research Paper', 'IEEE Style'],
     highlights: [
-      'Working on a research paper on tracking skill decay and knowledge retention, formatted in IEEE style.',
+      'Focused on tracking skill decay and modeling knowledge retention over time.',
+      'Currently authoring an IEEE-formatted research paper at GHRCE.',
     ],
   },
 ];
 
-export const internship = {
-  role: 'Web Development Intern (Virtual)',
-  company: 'CodSoft',
-  period: 'Jan – Feb 2026',
-  description:
-    'Completed a 4-week virtual internship in web development using HTML5 and CSS3.',
-  tags: ['HTML5', 'CSS3', '4-week virtual internship'],
-};
+export const experience = [
+  {
+    role: 'Web Development Intern',
+    company: 'CodSoft',
+    type: 'Virtual Internship',
+    period: 'January – February 2026',
+    description:
+      'Completed a four-week virtual internship in web development using HTML5 and CSS3.',
+    tags: ['HTML5', 'CSS3', '4 Weeks'],
+  },
+];
 
 export const certifications = [
   {
-    type: 'Participation',
-    text: "Participated in India’s Largest Speckathon, recognized by the Limca Book of Records",
-    badge: 'Certificate',
+    title: "India's Largest Speckathon",
+    detail: 'Recognized by Limca Book of Records',
+    kind: 'Participation',
   },
   {
-    type: 'Participation',
-    text: 'Participated in “HACKRONYX 2.0” at St. Vincent Pallotti College of Engineering and Technology, Nagpur',
-    badge: 'Certificate',
+    title: 'HACKRONYX 2.0',
+    detail: 'St. Vincent Pallotti College of Engineering and Technology',
+    kind: 'Participation',
   },
   {
-    type: 'Completion',
-    text: 'Completion of Python 3.4.3 Training conducted by Spoken Tutorial Project, IIT Bombay by Shrikant Solanke at G H Raisoni College of Engineering, Nagpur',
-    badge: 'Certificate',
+    title: 'Python Training',
+    detail: 'Spoken Tutorial Project, IIT Bombay (Python 3.4.3)',
+    kind: 'Completion',
   },
   {
-    type: 'Participation',
-    text: 'Participated in the public event “The Quantum Era” organized by TECH-NXT Association, Nagpur',
-    badge: 'Certificate',
+    title: 'The Quantum Era',
+    detail: 'Public event organized by TECH-NXT Association',
+    kind: 'Participation',
   },
 ];
 
@@ -137,8 +180,8 @@ export const navLinks = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
+  { id: 'qml-ids', label: 'QML-IDS' },
   { id: 'projects', label: 'Projects' },
-  { id: 'internship', label: 'Internship' },
-  { id: 'certifications', label: 'Certifications' },
+  { id: 'experience', label: 'Experience' },
   { id: 'contact', label: 'Contact' },
 ];
