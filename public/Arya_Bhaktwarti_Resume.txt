@@ -1,0 +1,43 @@
+ARYA BHAKTWARTI
+bhaktwartiarya@gmail.com | linkedin.com/in/arya
+
+OBJECTIVE
+Aspiring software engineer with a B.Tech in Information Technology, skilled in Java, SQL, DSA and Python-based ML. Seeking an entry-level role to contribute to impactful projects, continuously upskill, and deliver quality solutions.
+
+EDUCATION
+G H Raisoni College of Engineering, Nagpur
+B.Tech, Information Technology | Expected 2027 | CGPA: 7.78 / 10
+
+SKILLS
+Programming: Java, Python (basic), SQL
+Web: HTML5, CSS3
+Core Concepts: OOPS, DBMS, OS, Computer Networks
+Tools: Streamlit, VS Code, MySQL (basic)
+Soft Skills: Communication, Leadership, Problem-Solving, Adaptability
+
+PROJECTS
+Quantum Machine Learning Based Intrusion Detection System (QML-IDS)
+B.Tech Major Project, 2026 | Python, Qiskit, scikit-learn, Streamlit, CICIDS2017 dataset
+- Built an end-to-end pipeline: data cleaning, label conversion, StandardScaler and PCA feeding a classical SVM and a Qiskit Quantum SVM (4 qubits).
+- Compared both models: classical SVM 90% vs QSVM 72% accuracy on a balanced 100-record test; identified quantum kernel computation (860.6 s) as the main bottleneck.
+- Live detection with the classical SVM on 5,000 records: 95.56% accuracy, 98.98% attack precision, 86.70% attack recall.
+- Developed an interactive Streamlit dashboard showing predictions, accuracy and processing time of both models.
+
+Skill Archive: Skill Decay and Knowledge Retention Tracker (GHRCE)
+Research Paper | Currently working on it
+- Working on a research paper on tracking skill decay and knowledge retention, formatted in IEEE style.
+
+QKD-Guard: ML Detection of Eavesdropping on BB84 QKD Links
+Personal project (extends QML-IDS), 2026 | Python, Qiskit, scikit-learn
+- Built a BB84 simulator with partial eavesdropping and generated a 4,000-session simulated dataset; an SVM caught 94% of small attacks (15-30% of photons) that a QBER > 11% threshold caught only 20% of.
+- Benchmarked a 6-qubit quantum-kernel SVM against a classical SVM (95.3% vs 96.0% accuracy) and used cross-validation to select the kernel scale.
+
+INTERNSHIP
+Web Development Intern (Virtual) | CodSoft | Jan - Feb 2026
+- Completed a 4-week virtual internship in web development using HTML5 and CSS3.
+
+CERTIFICATIONS
+- Participated in India's Largest Speckathon, recognized by the Limca Book of Records | Certificate
+- Participated in "HACKRONYX 2.0" at St. Vincent Pallotti College of Engineering and Technology, Nagpur | Certificate
+- Completion of Python 3.4.3 Training conducted by Spoken Tutorial Project, IIT Bombay by Shrikant Solanke at G H Raisoni College of Engineering, Nagpur | Certificate
+- Participated in the public event "The Quantum Era" organized by TECH-NXT Association, Nagpur | Certificate
