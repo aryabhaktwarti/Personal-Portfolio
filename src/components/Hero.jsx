@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, Github, Linkedin } from 'lucide-react';
 import { profile } from '../data';
-import QuantumSphere from './QuantumSphere';
+import HeroPortrait from './HeroPortrait';
 
 export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -133,14 +133,8 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Right column: Quantum Sphere */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <QuantumSphere />
-        </motion.div>
+        {/* Right column: Real Portrait with localized burgundy background */}
+        <HeroPortrait />
       </div>
 
       {/* Scroll indicator */}

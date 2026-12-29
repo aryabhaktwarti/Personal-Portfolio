@@ -143,12 +143,36 @@ export const secondaryProjects = [
 
 export const experience = [
   {
+    id: 'ankhub',
+    role: 'JR. SOFTWARE ENGINEER (INTERN)',
+    company: 'AnkHub Technology Services',
+    location: 'Nagpur, Maharashtra',
+    type: 'Internship · 6 Months',
+    period: '17 December 2026 – Present',
+    current: true,
+    description:
+      'Currently gaining practical exposure to software and application development, ERP workflows, database operations, and technology-driven business processes.',
+    exposure: [
+      'Exploring software and application development workflows.',
+      'Understanding ERP modules and business process management.',
+      'Working with internal teams on application-related activities.',
+      'Gaining exposure to product functionality, debugging and process optimization.',
+      'Understanding database operations and reporting.',
+      'Developing practical technical and problem-solving skills.',
+    ],
+    tags: ['Software Development', 'ERP Workflows', 'Database Operations', '6 Months'],
+  },
+  {
+    id: 'codsoft',
     role: 'Web Development Intern',
     company: 'CodSoft',
-    type: 'Virtual Internship',
+    location: 'Virtual',
+    type: 'Previous Internship · 4 Weeks',
     period: 'January – February 2026',
+    current: false,
     description:
       'Completed a four-week virtual internship in web development using HTML5 and CSS3.',
+    exposure: [],
     tags: ['HTML5', 'CSS3', '4 Weeks'],
   },
 ];
