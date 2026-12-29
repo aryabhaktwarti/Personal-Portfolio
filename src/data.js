@@ -8,7 +8,7 @@ export const profile = {
   email: 'bhaktwartiarya@gmail.com',
   linkedinLabel: 'linkedin.com/in/arya',
   linkedinUrl: 'https://linkedin.com/in/arya',
-  resumeUrl: '/Arya_Bhaktwarti_Resume.txt',
+  resumeUrl: `${import.meta.env.BASE_URL}Arya_Bhaktwarti_Resume.txt`,
   resumeFileName: 'Arya_Bhaktwarti_Resume.txt',
   initials: 'AB',
 };
